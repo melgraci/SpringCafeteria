@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <div th:replace="cabecalho :: head"></div>
+    <title>Cadastro de Pedido</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container my-2">
+
+<h2>Cadastro de Pedido</h2>
+
+<form th:action="@{/orders/save}"
+      method="POST"
+      th:object="${order}">
+
+<input type="hidden" th:field="*{id}">
+
+<input type="date"
+       class="form-control mb-4"
+       th:field="*{date}">
+
+<input type="text"
+       class="form-control mb-4"
+       placeholder="Status"
+       th:field="*{status}">
+
+<select class="form-control mb-4"
+        th:field="*{coffee}">
+
+<option value="">Selecione um café</option>
+
+<option
+th:each="coffee : ${coffees}"
+th:value="${coffee.id}"
+th:text="${coffee.name}">
+</option>
+
+</select>
+
+<button class="btn btn-info col-2">
+Salvar
+</button>
+
+</form>
+
+<hr>
+
+<a th:href="@{/orders}">
+Pedidos
+</a>
+
+</div>
+
+</body>
+</html>

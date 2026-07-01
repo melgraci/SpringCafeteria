@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <div th:replace="cabecalho :: head"></div>
+    <title>Crud Manager - Cafés</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container my-2">
+
+    <h2>Cafés</h2>
+
+    <a th:href="@{/coffees/form}" class="btn btn-primary mb-3">
+        Novo Café
+    </a>
+
+    <table class="table table-bordered table-hover">
+
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Descrição</th>
+                <th>Tamanho</th>
+                <th>Preço</th>
+                <th width="180">Ações</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr th:each="coffee : ${coffees}">
+
+                <td th:text="${coffee.name}"></td>
+
+                <td th:text="${coffee.description}"></td>
+
+                <td th:text="${coffee.size}"></td>
+
+                <td th:text="${coffee.price}"></td>
+
+                <td>
+
+                    <a class="btn btn-warning btn-sm"
+                       th:href="@{/coffees/{id}(id=${coffee.id})}">
+                        Editar
+                    </a>
+
+                    <a class="btn btn-danger btn-sm"
+                       th:href="@{/coffees/delete/{id}(id=${coffee.id})}">
+                        Excluir
+                    </a>
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <hr>
+
+    <a th:href="@{/}">
+        Voltar ao menu
+    </a>
+
+</div>
+
+</body>
+</html>

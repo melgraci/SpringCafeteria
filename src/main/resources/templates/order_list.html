@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <div th:replace="cabecalho :: head"></div>
+    <title>Pedidos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container my-2">
+
+<h2>Pedidos</h2>
+
+<a th:href="@{/orders/form}" class="btn btn-primary mb-3">
+Novo Pedido
+</a>
+
+<table class="table table-bordered table-hover">
+
+<thead>
+
+<tr>
+
+<th>Data</th>
+<th>Status</th>
+<th>Café</th>
+<th>Ações</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr th:each="order : ${orders}">
+
+<td th:text="${order.date}"></td>
+
+<td th:text="${order.status}"></td>
+
+<td th:text="${order.coffee.name}"></td>
+
+<td>
+
+<a class="btn btn-warning btn-sm"
+th:href="@{/orders/{id}(id=${order.id})}">
+Editar
+</a>
+
+<a class="btn btn-danger btn-sm"
+th:href="@{/orders/delete/{id}(id=${order.id})}">
+Excluir
+</a>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+<hr>
+
+<a th:href="@{/}">
+Voltar ao menu
+</a>
+
+</div>
+
+</body>
+</html>

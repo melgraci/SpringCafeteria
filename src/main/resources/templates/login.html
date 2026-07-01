@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Cafeteria - Login</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h1>☕ Cafeteria</h1>
+
+<h3>Entrar no Sistema</h3>
+
+<form th:action="@{/login}" method="post">
+
+<input
+type="text"
+name="username"
+placeholder="Usuário"
+required>
+
+<input
+type="password"
+name="password"
+placeholder="Senha"
+required>
+
+<button type="submit">
+
+Entrar
+
+</button>
+
+</form>
+
+<p style="color:red" th:if="${param.error}">
+
+Usuário ou senha inválidos.
+
+</p>
+
+<p style="color:green" th:if="${param.logout}">
+
+Logout realizado.
+
+</p>
+
+</div>
+
+</body>
+
+</html>
